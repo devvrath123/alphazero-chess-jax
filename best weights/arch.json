@@ -1,0 +1,9 @@
+{
+  "run": "phaseC",
+  "CH": 384,
+  "BOT": 128,
+  "BLOCKS": 20,
+  "SE_R": 8,
+  "params": 8142045,
+  "start": "net_it00794.npz"
+}
