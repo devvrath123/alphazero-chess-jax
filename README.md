@@ -50,7 +50,7 @@ _Note: All ELO figures are estimates. Blunder is a traditional chess engine writ
 
 ### Network
 
-The network is a **Squeeze-excitation ResNet** (inspired by Leela Chess Zero) with bottleneck blocks, 384 channels, 128-channel bottleneck blocks, 20 blocks, 8.14M parameters. LayerNorm instead of BatchNorm, as BatchNorm's running statistics don't work inside the search's jit compiled recurrent function. It has 3 output heads: policy head (73 move planes x 64 squares = 4672 possible actions), win/draw/loss value head and moves-left head. A hybrid training setup was used to train the network: first, supervised learning, then continuing with reinforcement learning. 
+The network is a **Squeeze-excitation ResNet** (inspired by Leela Chess Zero) with bottleneck blocks, 384 channels, 128-channel bottleneck blocks, 20 blocks, 8.14M parameters. LayerNorm instead of BatchNorm, as BatchNorm's running statistics don't work inside the search's jit compiled recurrent function. It has 3 output heads: policy head (73 move planes x 64 squares = 4672 possible actions), win/draw/loss value head and moves-left head. A hybrid training setup was used to train the network: first, supervised learning, then continuing with reinforcement learning, since training _tabula rasa_ with pure RL is very compute intensive, and time consuming. 
 
 This network was pitted against 3 other network configurations (tested with supervised learning):
 
